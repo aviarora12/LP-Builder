@@ -7,26 +7,28 @@ export function Faq({ section }: { section: FaqSection }) {
   return (
     <section className="px-6 py-20 md:px-12">
       {heading && (
-        <h2 className="mx-auto mb-12 max-w-3xl text-center text-4xl md:text-5xl">{heading}</h2>
+        <h2 className="mx-auto mb-12 max-w-3xl text-center text-3xl md:text-4xl">{heading}</h2>
       )}
       <div className="mx-auto max-w-2xl">
         {items.map((item, i) => (
-          <div
-            key={i}
-            className="border-b"
-            style={{ borderColor: 'var(--lp-color-muted, #d6d0c4)' }}
-          >
+          <div key={i} className="border-b" style={{ borderColor: 'var(--lp-color-muted, #B8AE9C)' }}>
             <button
               onClick={() => setOpen(open === i ? null : i)}
               className="flex w-full items-center justify-between py-5 text-left"
             >
-              <span className="text-lg">{item.q}</span>
-              <span className="ml-4 text-2xl font-light" style={{ transform: open === i ? 'rotate(45deg)' : 'rotate(0)', transition: 'transform 0.2s ease' }}>
+              <span className="lp-display text-lg md:text-xl">{item.q}</span>
+              <span
+                className="ml-4 text-2xl"
+                style={{
+                  transform: open === i ? 'rotate(45deg)' : 'rotate(0)',
+                  transition: 'transform 0.2s ease',
+                }}
+              >
                 +
               </span>
             </button>
             {open === i && (
-              <p className="lp-muted pb-5 text-base leading-relaxed">{item.a}</p>
+              <p className="lp-muted pb-5 text-sm leading-relaxed md:text-base">{item.a}</p>
             )}
           </div>
         ))}

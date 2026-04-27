@@ -2,11 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-/* The "shell" — gallery / chrome — uses neutral system fonts.
-   The "surface" — generated page output — uses brand fonts via CSS vars. */
 @layer base {
   body {
-    font-family: 'Söhne', 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 300;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -14,67 +13,126 @@
 
 /* Generated-page surface. CSS vars are set per-spec by the page renderer. */
 .lp-surface {
-  background: var(--lp-color-bg, #f5f1ea);
-  color: var(--lp-color-fg, #1a1a1a);
-  font-family: var(--lp-font-body, 'Söhne', 'Inter', system-ui, sans-serif);
+  background: var(--lp-color-bg, #F5F0E4);
+  color: var(--lp-color-fg, #1A1611);
+  font-family: var(--lp-font-body, 'Inter', system-ui, sans-serif);
+  font-weight: 300;
 }
 .lp-surface h1,
 .lp-surface h2,
 .lp-surface h3,
 .lp-surface .lp-display {
-  font-family: var(--lp-font-heading, 'Tiempos Headline', 'Playfair Display', Georgia, serif);
+  font-family: var(--lp-font-heading, 'Tenor Sans', 'Instrument Serif', Georgia, serif);
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
+.lp-surface em,
+.lp-surface .lp-italic {
+  font-family: 'Instrument Serif', 'Tenor Sans', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Wordmark — Italic / OFFLINE / VOL 01 etc. Wide letterspacing, never bold. */
+.lp-wordmark {
+  font-family: 'Tenor Sans', 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.42em;
+}
+
+.lp-edition {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.lp-eyebrow {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--lp-color-fg, #1A1611);
+}
+
+.lp-muted {
+  color: var(--lp-color-muted, #6B6358);
+}
+
+/* CTAs — ink fill, bone label, never gradient, never rounded. */
 .lp-surface .lp-cta {
-  background: var(--lp-color-primary, #1a1a1a);
-  color: var(--lp-color-bg, #f5f1ea);
-  border: 1px solid var(--lp-color-primary, #1a1a1a);
+  background: var(--lp-color-fg, #1A1611);
+  color: var(--lp-color-bg, #F5F0E4);
+  border: 1px solid var(--lp-color-fg, #1A1611);
   padding: 14px 28px;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   display: inline-block;
   transition: opacity 0.15s ease;
+  text-align: center;
 }
 .lp-surface .lp-cta:hover { opacity: 0.85; }
+
 .lp-surface .lp-cta-outline {
   background: transparent;
-  color: var(--lp-color-primary, #1a1a1a);
-  border: 1px solid var(--lp-color-primary, #1a1a1a);
+  color: currentColor;
+  border: 1px solid currentColor;
   padding: 13px 27px;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   display: inline-block;
 }
-.lp-surface .lp-eyebrow {
-  font-size: 11px;
+
+/* Editorial nav — inverts against whatever section it sits over. */
+.lp-nav-difference {
+  mix-blend-mode: difference;
+  color: #FFFFFF;
+}
+
+/* Photo caption pill (PDP gallery + film-still grid). */
+.lp-caption {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 9px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--lp-color-accent, #2d4a36);
-  font-weight: 500;
+  font-weight: 400;
 }
-.lp-surface .lp-muted {
-  color: var(--lp-color-muted, #8a8278);
-}
-.lp-surface .lp-rule {
-  border-top: 1px solid var(--lp-color-muted, #d6d0c4);
+
+.lp-rule {
+  border-top: 1px solid var(--lp-color-muted, #B8AE9C);
   opacity: 0.4;
 }
 
-/* Email surface — same vars, but rendered inside a 600px frame */
+/* Display-headline scale clamps used in editorial hero, collection hero,
+   and closing statement. Per editorial-page.md: clamp(48px, 9vw, 124px). */
+.lp-hero-headline { font-size: clamp(48px, 9vw, 124px); }
+.lp-collection-headline { font-size: clamp(56px, 9vw, 124px); }
+.lp-closing-headline { font-size: clamp(56px, 9vw, 124px); }
+
+/* Email surface — same vars, white frame. */
 .email-surface {
   background: #ffffff;
-  color: #1a1a1a;
-  font-family: var(--lp-font-body, 'Söhne', 'Inter', system-ui, sans-serif);
+  color: #1A1611;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 300;
 }
 .email-surface h1,
 .email-surface h2,
 .email-surface h3 {
-  font-family: var(--lp-font-heading, 'Tiempos Headline', 'Playfair Display', Georgia, serif);
+  font-family: 'Tenor Sans', 'Instrument Serif', Georgia, serif;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+}
+.email-surface em {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
 }

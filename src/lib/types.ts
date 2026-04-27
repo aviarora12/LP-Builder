@@ -50,16 +50,38 @@ interface BaseSection {
   id: string;
 }
 
+// Headlines support italic emphasis on 1–2 words via *asterisk* markers.
+// e.g. "The beach towel that *says it for you.*" — renderers split on the
+// markers and wrap matching spans in <em>. Voice rule: never italicize the
+// whole headline.
+
+export interface AnnouncementBarSection extends BaseSection {
+  type: 'announcementBar';
+  props: {
+    items: string[]; // rotates / pipe-separates depending on count
+    background: 'ink' | 'navy';
+  };
+}
+
+export interface BreadcrumbSection extends BaseSection {
+  type: 'breadcrumb';
+  props: {
+    crumbs: Array<{ label: string; href?: string }>;
+  };
+}
+
 export interface HeroSection extends BaseSection {
   type: 'hero';
   props: {
     eyebrow?: string;
-    headline: string;
+    edition?: { left: string; right: string }; // edition markers (editorial)
+    headline: string; // supports *italic* markers
     subhead?: string;
-    ctaLabel: string;
+    metaStrip?: string[]; // "The beach towel · Says it for you · $58"
+    ctaLabel?: string;
     ctaTarget?: string;
     imageUrl?: string;
-    layout: 'split' | 'centered' | 'imageBg';
+    layout: 'split' | 'centered' | 'imageBg' | 'editorial'; // editorial = full-bleed, no CTA
   };
 }
 
@@ -145,13 +167,66 @@ export interface FaqSection extends BaseSection {
 export interface EditorialSection extends BaseSection {
   type: 'editorial';
   props: {
+    eyebrow?: string; // numbered "01 — theme"
     heading: string;
     body: string;
     imageUrl?: string;
+    imagePosition?: 'left' | 'right';
+    caption?: string; // photo caption "[number] — [context]"
+  };
+}
+
+export interface EditorialPullQuoteSection extends BaseSection {
+  type: 'editorialPullQuote';
+  props: {
+    eyebrow?: string;
+    quote: string; // single sentence, supports *italic* markers
+    background?: 'paper' | 'bone' | 'ink';
+  };
+}
+
+export interface FramePhotoGridSection extends BaseSection {
+  type: 'framePhotoGrid';
+  props: {
+    frames: Array<{
+      imageUrl: string;
+      label: string; // "The cloth"
+      meta: string;  // "Loose weave · 700 GSM"
+    }>;
+  };
+}
+
+export interface SpecsStripSection extends BaseSection {
+  type: 'specsStrip';
+  props: {
+    background: 'bone' | 'ink' | 'navy';
+    items: Array<{ value: string; label: string }>;
+  };
+}
+
+export interface ClosingStatementSection extends BaseSection {
+  type: 'closingStatement';
+  props: {
+    eyebrow?: string;
+    headline: string; // supports *italic* markers
+    ctaLabel?: string;
+    ctaTarget?: string;
+    background: 'ink' | 'navy' | 'paper';
+  };
+}
+
+export interface CareStepsSection extends BaseSection {
+  type: 'careSteps';
+  props: {
+    eyebrow?: string;
+    heading?: string;
+    steps: Array<{ label: string; body: string }>; // 4 numbered steps (i / ii / iii / iv)
   };
 }
 
 export type Section =
+  | AnnouncementBarSection
+  | BreadcrumbSection
   | HeroSection
   | ProductGridSection
   | FeatureSection
@@ -161,7 +236,12 @@ export type Section =
   | FactoryStorySection
   | ComparisonSection
   | FaqSection
-  | EditorialSection;
+  | EditorialSection
+  | EditorialPullQuoteSection
+  | FramePhotoGridSection
+  | SpecsStripSection
+  | ClosingStatementSection
+  | CareStepsSection;
 
 // ---------- Page kinds ----------
 
@@ -171,8 +251,11 @@ export interface BasePageSpec {
   theme: Theme;
 }
 
+export type PageType = 'editorial' | 'educational' | 'convert' | 'revised-pdp';
+
 export interface LandingPageSpec extends BasePageSpec {
   kind: 'landing';
+  pageType?: PageType; // editorial / educational / convert
   sections: Section[];
 }
 

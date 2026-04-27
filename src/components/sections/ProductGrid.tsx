@@ -6,14 +6,15 @@ export function ProductGrid({ section }: { section: ProductGridSection }) {
   const items = getProducts(productHandles);
   if (items.length === 0) return null;
 
-  const gridCols = columns === 2 ? 'md:grid-cols-2' : columns === 4 ? 'md:grid-cols-4' : 'md:grid-cols-3';
+  const gridCols =
+    columns === 2 ? 'md:grid-cols-2' : columns === 4 ? 'md:grid-cols-4' : 'md:grid-cols-3';
 
   return (
     <section className="px-6 py-20 md:px-12">
       {(eyebrow || heading) && (
         <header className="mb-12 text-center">
           {eyebrow && <p className="lp-eyebrow mb-3">{eyebrow}</p>}
-          {heading && <h2 className="text-4xl md:text-5xl">{heading}</h2>}
+          {heading && <h2 className="text-3xl md:text-5xl">{heading}</h2>}
         </header>
       )}
       <div className={`grid gap-x-6 gap-y-14 grid-cols-2 ${gridCols}`}>
@@ -27,7 +28,11 @@ export function ProductGrid({ section }: { section: ProductGridSection }) {
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <a href={`#product-${product.handle}`} id={`product-${product.handle}`} className="group block">
+    <a
+      href={`#product-${product.handle}`}
+      id={`product-${product.handle}`}
+      className="group block"
+    >
       <div className="aspect-[4/5] mb-4 overflow-hidden bg-black/5">
         <img
           src={product.imageUrl}
@@ -37,8 +42,12 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
       <div className="flex items-baseline justify-between gap-3">
         <div>
-          <h3 className="text-base">{product.title}</h3>
-          {product.subtitle && <p className="lp-muted mt-1 text-xs tracking-wide">{product.subtitle}</p>}
+          <h3 className="lp-display text-base md:text-lg">{product.title}</h3>
+          {product.subtitle && (
+            <p className="lp-muted mt-1 text-[10px] tracking-edition uppercase">
+              {product.subtitle}
+            </p>
+          )}
         </div>
         <div className="text-right text-sm">
           <span>${product.price}</span>

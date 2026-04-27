@@ -7,39 +7,44 @@ import { restockEmail } from './restock-email';
 export interface Example {
   id: string;
   spec: PageSpec;
-  // Display metadata for the gallery.
-  surfaceLabel: 'Landing page' | 'Collection page' | 'Product page' | 'Email';
+  surfaceLabel: 'Editorial' | 'Collection' | 'Revised PDP' | 'Email';
   thumbnailUrl: string;
-  promptOrigin: string; // The Slack-style request that would have produced this
+  // The brief / Slack-style request that produced this output.
+  promptOrigin: string;
+  // The page-type recommendation surfaced in the brief, per brief-generation.md.
+  pageTypeNote?: string;
 }
 
 export const examples: Example[] = [
   {
+    id: 'factory-direct-lp',
+    spec: factoryDirectLp,
+    surfaceLabel: 'Editorial',
+    thumbnailUrl:
+      'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=1200&auto=format&fit=crop',
+    promptOrigin:
+      '"build a landing page for the new ad: same factory, half the price. cold audience, mood-first."',
+    pageTypeNote:
+      'Cold + lifestyle hook → editorial. Past educational pages on this hook averaged 1.8% CVR vs 3.4% for editorial.',
+  },
+  {
     id: 'riviera-collection',
     spec: rivieraCollection,
-    surfaceLabel: 'Collection page',
+    surfaceLabel: 'Collection',
     thumbnailUrl:
       'https://images.unsplash.com/photo-1530541930197-ff16ac917b0e?w=1200&auto=format&fit=crop',
     promptOrigin:
-      '"can we do a new one for this which is: offline towel, then helm and oar, then riviera. then keep riviera collection as is but add offline towel in and helm and oar (helm and oar closer to the bottom)"',
+      '"riviera collection, summer 26 — lead with the towel and the trunk, keep linen mid-list, leather at the bottom."',
   },
   {
     id: 'cashmere-pdp',
     spec: cashmerePdp,
-    surfaceLabel: 'Product page',
+    surfaceLabel: 'Revised PDP',
     thumbnailUrl:
       'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=1200&auto=format&fit=crop',
     promptOrigin:
-      '"draft a PDP for the cashmere crew — pull the factory note from notion, include a comparison table vs loro piana, and add the standard skeptic FAQ"',
-  },
-  {
-    id: 'factory-direct-lp',
-    spec: factoryDirectLp,
-    surfaceLabel: 'Landing page',
-    thumbnailUrl:
-      'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=1200&auto=format&fit=crop',
-    promptOrigin:
-      '"build a landing page for the new ad: \'same factory, half the price\' — five reasons format, point to the core five, close with the starter bundle"',
+      '"draft a revised PDP for the cashmere crew — pull the King Deer factory note, comparison vs Loro Piana, skeptic FAQ, the sand colorway."',
+    pageTypeNote: 'Warm/retarget + price hook → revised-pdp.',
   },
   {
     id: 'cashmere-restock-email',
@@ -48,7 +53,7 @@ export const examples: Example[] = [
     thumbnailUrl:
       'https://images.unsplash.com/photo-1573496773905-f5b17e717f05?w=1200&auto=format&fit=crop',
     promptOrigin:
-      '"the cashmere crew is back in stock — send the list. include cross-sell row with throw, tee, oxford"',
+      '"the cashmere crew is back. send the list. cross-sell with throw, tee, oxford."',
   },
 ];
 
