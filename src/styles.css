@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Landing-page surface — uses CSS vars set by SpecRenderer */
+.lp-surface {
+  background: var(--lp-color-bg, #fafafa);
+  color: var(--lp-color-fg, #1a1a1a);
+  font-family: var(--lp-font-body, system-ui, sans-serif);
+}
+.lp-surface h1,
+.lp-surface h2,
+.lp-surface h3 {
+  font-family: var(--lp-font-heading, Georgia, serif);
+}
+.lp-surface .lp-cta {
+  background: var(--lp-color-primary, #1a1a1a);
+  color: var(--lp-color-bg, #fff);
+}
+.lp-surface .lp-accent {
+  color: var(--lp-color-accent, #b85c38);
+}

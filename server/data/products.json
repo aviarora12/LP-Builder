@@ -1,0 +1,56 @@
+[
+  {
+    "id": "p_1",
+    "handle": "cashmere-crew-sweater",
+    "title": "Cashmere Crew Sweater",
+    "price": 120,
+    "imageUrl": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=800&auto=format&fit=crop",
+    "description": "Grade-A Mongolian cashmere in a relaxed crew silhouette. Made in the same factory as the $400 versions.",
+    "tags": ["sweater", "cashmere", "knitwear"]
+  },
+  {
+    "id": "p_2",
+    "handle": "italian-leather-tote",
+    "title": "Italian Leather Tote",
+    "price": 180,
+    "imageUrl": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800&auto=format&fit=crop",
+    "description": "Full-grain Italian leather tote, hand-cut and stitched in Tuscany.",
+    "tags": ["bag", "leather", "tote"]
+  },
+  {
+    "id": "p_3",
+    "handle": "mulberry-silk-shirt",
+    "title": "Mulberry Silk Shirt",
+    "price": 95,
+    "imageUrl": "https://images.unsplash.com/photo-1602573991155-21f0143bb45c?w=800&auto=format&fit=crop",
+    "description": "100% mulberry silk in a relaxed-fit button-up. Same fabric as luxury labels at a fraction of the price.",
+    "tags": ["shirt", "silk", "top"]
+  },
+  {
+    "id": "p_4",
+    "handle": "japanese-selvedge-denim",
+    "title": "Japanese Selvedge Denim",
+    "price": 110,
+    "imageUrl": "https://images.unsplash.com/photo-1542272604-787c3835535d?w=800&auto=format&fit=crop",
+    "description": "13.5oz Kaihara mill selvedge denim, mid-rise straight leg. Ages beautifully.",
+    "tags": ["denim", "jeans", "bottom"]
+  },
+  {
+    "id": "p_5",
+    "handle": "merino-wool-tee",
+    "title": "Merino Wool Tee",
+    "price": 65,
+    "imageUrl": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&auto=format&fit=crop",
+    "description": "Lightweight 17.5-micron merino in a crew tee. Naturally odor-resistant and temperature-regulating.",
+    "tags": ["tee", "merino", "top"]
+  },
+  {
+    "id": "p_6",
+    "handle": "leather-derby-shoe",
+    "title": "Leather Derby Shoe",
+    "price": 220,
+    "imageUrl": "https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=800&auto=format&fit=crop",
+    "description": "Goodyear-welted derby in vegetable-tanned calf leather. Resoleable for life.",
+    "tags": ["shoe", "leather", "footwear"]
+  }
+]
