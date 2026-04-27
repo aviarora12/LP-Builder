@@ -4,7 +4,4 @@ dist
 .env.local
 *.log
 .DS_Store
-server/data/pages.json
-server/data/brand-kit.json
-public/uploads/*
-!public/uploads/.gitkeep
+tsconfig.tsbuildinfo

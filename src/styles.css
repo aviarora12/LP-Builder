@@ -2,27 +2,79 @@
 @tailwind components;
 @tailwind utilities;
 
+/* The "shell" — gallery / chrome — uses neutral system fonts.
+   The "surface" — generated page output — uses brand fonts via CSS vars. */
 @layer base {
   body {
-    font-family: system-ui, -apple-system, sans-serif;
+    font-family: 'Söhne', 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 }
 
-/* Landing-page surface — uses CSS vars set by SpecRenderer */
+/* Generated-page surface. CSS vars are set per-spec by the page renderer. */
 .lp-surface {
-  background: var(--lp-color-bg, #fafafa);
+  background: var(--lp-color-bg, #f5f1ea);
   color: var(--lp-color-fg, #1a1a1a);
-  font-family: var(--lp-font-body, system-ui, sans-serif);
+  font-family: var(--lp-font-body, 'Söhne', 'Inter', system-ui, sans-serif);
 }
 .lp-surface h1,
 .lp-surface h2,
-.lp-surface h3 {
-  font-family: var(--lp-font-heading, Georgia, serif);
+.lp-surface h3,
+.lp-surface .lp-display {
+  font-family: var(--lp-font-heading, 'Tiempos Headline', 'Playfair Display', Georgia, serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 .lp-surface .lp-cta {
   background: var(--lp-color-primary, #1a1a1a);
-  color: var(--lp-color-bg, #fff);
+  color: var(--lp-color-bg, #f5f1ea);
+  border: 1px solid var(--lp-color-primary, #1a1a1a);
+  padding: 14px 28px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  display: inline-block;
+  transition: opacity 0.15s ease;
 }
-.lp-surface .lp-accent {
-  color: var(--lp-color-accent, #b85c38);
+.lp-surface .lp-cta:hover { opacity: 0.85; }
+.lp-surface .lp-cta-outline {
+  background: transparent;
+  color: var(--lp-color-primary, #1a1a1a);
+  border: 1px solid var(--lp-color-primary, #1a1a1a);
+  padding: 13px 27px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  display: inline-block;
+}
+.lp-surface .lp-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lp-color-accent, #2d4a36);
+  font-weight: 500;
+}
+.lp-surface .lp-muted {
+  color: var(--lp-color-muted, #8a8278);
+}
+.lp-surface .lp-rule {
+  border-top: 1px solid var(--lp-color-muted, #d6d0c4);
+  opacity: 0.4;
+}
+
+/* Email surface — same vars, but rendered inside a 600px frame */
+.email-surface {
+  background: #ffffff;
+  color: #1a1a1a;
+  font-family: var(--lp-font-body, 'Söhne', 'Inter', system-ui, sans-serif);
+}
+.email-surface h1,
+.email-surface h2,
+.email-surface h3 {
+  font-family: var(--lp-font-heading, 'Tiempos Headline', 'Playfair Display', Georgia, serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }

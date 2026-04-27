@@ -17,5 +17,5 @@
     "forceConsistentCasingInFileNames": true,
     "useDefineForClassFields": true
   },
-  "include": ["src", "server"]
+  "include": ["src"]
 }
