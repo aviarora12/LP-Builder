@@ -118,6 +118,11 @@
 .lp-collection-headline { font-size: clamp(56px, 9vw, 124px); }
 .lp-closing-headline { font-size: clamp(56px, 9vw, 124px); }
 
+@keyframes lpdot {
+  0%, 100% { opacity: 0.3; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2px); }
+}
+
 /* Email surface — same vars, white frame. */
 .email-surface {
   background: #ffffff;
