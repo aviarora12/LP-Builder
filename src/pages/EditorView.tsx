@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { briefsById } from '../data/briefs';
+import { loadCustomBriefs } from '../lib/store';
 import type { PageSpec } from '../lib/types';
 import { LandingPageView } from './LandingPageView';
 import { CollectionPageView } from './CollectionPageView';
@@ -28,7 +29,10 @@ const SUGGESTIONS_MATURE: Suggestion[] = [
 export function EditorView() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const initial = id ? briefsById.get(id) : undefined;
+  const initial = useMemo(() => {
+    if (!id) return undefined;
+    return briefsById.get(id) ?? loadCustomBriefs().find((b) => b.id === id);
+  }, [id]);
 
   const [spec, setSpec] = useState<PageSpec | undefined>(initial?.spec);
   const [version, setVersion] = useState(1);
@@ -120,12 +124,13 @@ export function EditorView() {
       ...es,
       {
         type: 'receipt',
-        text: `Pushed to italic-co/storefront#1248. Slack posted to #tech.`,
+        text: `Push event logged. Hydrogen export pipeline is a stub in v0.1 — no PR opened, no Slack sent.`,
         ts: nowTs(),
       },
       {
         type: 'assistant',
-        text: 'Awaiting QA. I will ping you when Alberto reviews.',
+        text:
+          'Stubbed. The page is real and the spec is exportable; wiring the GitHub App + Slack lands in v0.2.',
         ts: nowTs(),
       },
     ]);
@@ -205,9 +210,7 @@ export function EditorView() {
         />
       )}
 
-      {pushed && (
-        <ToastShipped onDismiss={() => navigate('/')} />
-      )}
+      {pushed && <ToastShipped onDismiss={() => navigate('/')} />}
     </div>
   );
 }
@@ -355,7 +358,7 @@ function ToastShipped({ onDismiss }: { onDismiss: () => void }) {
   return (
     <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 border border-ink bg-ink px-5 py-3 text-bone shadow-xl">
       <div className="flex items-center gap-4 text-sm">
-        <span>✓ Shipped to staging. Slack posted to #tech.</span>
+        <span>✓ Push event logged. Hydrogen export is a stub in v0.1.</span>
         <button onClick={onDismiss} className="lp-edition underline">
           New page
         </button>

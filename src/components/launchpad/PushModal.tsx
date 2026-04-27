@@ -50,11 +50,14 @@ export function PushModal({
             </p>
           </div>
 
-          <p className="lp-muted text-xs leading-relaxed">
-            On confirm: exporter generates the component bundle, opens a PR against
-            italic-co/storefront, and posts the message above to #tech. The tech team QAs
-            from the Vercel preview before merge.
-          </p>
+          <div className="border border-ink/15 bg-paper px-4 py-3 text-xs leading-relaxed">
+            <p className="lp-edition mb-1 text-ink/70">— Stub</p>
+            <p className="lp-muted">
+              The Hydrogen export pipeline is not wired yet. Confirming logs the push event
+              and shows the in-app receipt; no PR is opened, no Slack is posted. Everything
+              upstream (brief, spec, brand kit, image sourcing) is real.
+            </p>
+          </div>
         </div>
 
         <footer className="flex items-center justify-end gap-3 border-t border-ink/10 px-6 py-4">
@@ -62,7 +65,7 @@ export function PushModal({
             Cancel
           </button>
           <button onClick={onConfirm} className="lp-cta">
-            Confirm push
+            Simulate push
           </button>
         </footer>
       </div>

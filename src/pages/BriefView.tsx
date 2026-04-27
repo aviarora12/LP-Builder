@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { briefsById, PAGE_TYPE_LABELS } from '../data/briefs';
+import { briefsById } from '../data/briefs';
 import type { PageType } from '../lib/types';
 import { Headline } from '../components/Headline';
+import { loadBrandKit, loadCustomBriefs, saveCustomBrief, PAGE_TYPE_LABELS } from '../lib/store';
+import { buildSpec } from '../lib/specGenerator';
 
 // Brief approval screen. Shows the AI's read of the ad, page-type
 // recommendation with alternatives + CVR predictions, the open question,
@@ -10,7 +12,12 @@ import { Headline } from '../components/Headline';
 export function BriefView() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const initial = id ? briefsById.get(id) : undefined;
+
+  // Look up in mock briefs first, then in user-saved custom briefs.
+  const initial = useMemo(() => {
+    if (!id) return undefined;
+    return briefsById.get(id) ?? loadCustomBriefs().find((b) => b.id === id);
+  }, [id]);
 
   const [pageType, setPageType] = useState<PageType | undefined>(initial?.pageType);
   const [questionChoice, setQuestionChoice] = useState<number>(
@@ -33,7 +40,22 @@ export function BriefView() {
 
   function approve() {
     setGenerating(true);
-    setTimeout(() => navigate(`/editor/${brief.id}`), 750);
+    // If the user changed page type, regenerate the spec with the new type
+    // and persist the updated brief.
+    if (pageType && pageType !== brief.pageType) {
+      const brandKit = loadBrandKit();
+      const newSpec = buildSpec({
+        pageType,
+        brandKit,
+        description: brief.ad.primaryText,
+        primaryImage: brief.ad.thumbnailUrl,
+        audience: brief.read.audience,
+        meta: brief.spec.meta,
+      });
+      const updated = { ...brief, pageType, spec: newSpec };
+      saveCustomBrief(updated);
+    }
+    setTimeout(() => navigate(`/editor/${brief.id}`), 600);
   }
 
   return (
